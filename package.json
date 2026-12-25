@@ -1,0 +1,10 @@
+{
+  "name": "structured-text-by-example",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Structured Text examples for PLC beginners",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test" }
+}

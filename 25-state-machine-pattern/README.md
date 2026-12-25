@@ -1,0 +1,65 @@
+# 25. The state machine pattern
+
+A batch that cannot hang: each step has an exit and a watchdog, and STOP returns it to the start from anywhere.
+
+**[Run it in the browser](https://husseinfadhel.com/en/workshop/st-lab#code=%28%2A%20%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%0A%20%20%20Lesson%2025%20%C2%B7%20The%20state%20machine%20pattern%0A%20%20%20Idea%3A%20a%20batch%20that%20cannot%20hang%3A%20each%20step%20has%20an%20exit%20and%20a%20watchdog%2C%20and%20STOP%20returns%20it%20to%20the%20start%20from%20anywhere%0A%20%20%20%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%20%2A%29%0APROGRAM%20BatchSeq%0AVAR_INPUT%0A%20%20Start%20%3A%20BOOL%3B%0A%20%20Stop%20%20%3A%20BOOL%3B%0A%20%20Level%20%3A%20REAL%3B%0AEND_VAR%0AVAR_OUTPUT%0A%20%20Pump%2C%20Valve%2C%20Lamp%2C%20HiAlm%20%3A%20BOOL%3B%0AEND_VAR%0AVAR%0A%20%20Step%20%20%20%20%3A%20INT%20%3A%3D%200%3B%20%20%20%20%28%2A%200%20ready%2C%201%20fill%2C%202%20mix%2C%203%20drain%2C%204%20done%20%2A%29%0A%20%20StepT%20%20%20%3A%20TON%3B%20%20%20%20%20%20%20%20%20%28%2A%20time%20in%20the%20current%20step%20%2A%29%0A%20%20Last%20%20%20%20%3A%20INT%3B%0A%20%20Batches%20%3A%20INT%3B%0A%20%20Stuck%20%20%20%3A%20BOOL%3B%0AEND_VAR%0A%0A%28%2A%201.%20The%20timer%20restarts%20with%20every%20new%20step%20%2A%29%0AStepT%28IN%20%3A%3D%20Step%20%3D%20Last%20AND%20Step%20%3C%3E%200%2C%20PT%20%3A%3D%20T%2320s%29%3B%0ALast%20%3A%3D%20Step%3B%0A%0A%28%2A%202.%20Transitions%3A%20one%20exit%20condition%20per%20step%20%2A%29%0ACASE%20Step%20OF%0A%20%200%3A%20IF%20Start%20THEN%20Step%20%3A%3D%201%3B%20END_IF%3B%0A%20%201%3A%20IF%20Level%20%3E%3D%2080.0%20THEN%20Step%20%3A%3D%202%3B%20END_IF%3B%0A%20%202%3A%20IF%20StepT.ET%20%3E%3D%20T%233s%20THEN%20Step%20%3A%3D%203%3B%20END_IF%3B%0A%20%203%3A%20IF%20Level%20%3C%3D%2020.0%20THEN%20Step%20%3A%3D%204%3B%20END_IF%3B%0A%20%204%3A%20Batches%20%3A%3D%20Batches%20%2B%201%3B%20Step%20%3A%3D%200%3B%0AEND_CASE%3B%0A%0A%28%2A%203.%20The%20guard%3A%20a%20step%20longer%20than%2020%20s%20means%20a%20fault%20%2A%29%0AIF%20StepT.Q%20THEN%20Stuck%20%3A%3D%20TRUE%3B%20Step%20%3A%3D%200%3B%20END_IF%3B%0AIF%20Stop%20THEN%20Step%20%3A%3D%200%3B%20END_IF%3B%0AIF%20Start%20THEN%20Stuck%20%3A%3D%20FALSE%3B%20END_IF%3B%0A%0APump%20%3A%3D%20Step%20%3D%201%3B%0AValve%20%3A%3D%20Step%20%3D%203%3B%0ALamp%20%3A%3D%20Step%20%3C%3E%200%3B%0AHiAlm%20%3A%3D%20Stuck%3B%0A%0AEND_PROGRAM)** · [بالعربي](https://husseinfadhel.com/ar/workshop/st-lab#code=%28%2A%20%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%0A%20%20%20%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%2025%20%C2%B7%20%D9%86%D9%85%D8%B7%20%D8%A2%D9%84%D8%A9%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D8%A7%D8%AA%0A%20%20%20%D8%A7%D9%84%D9%81%D9%83%D8%B1%D8%A9%3A%20%D8%AF%D9%81%D8%B9%D8%A9%20%D9%84%D8%A7%20%D8%AA%D8%B9%D9%84%D9%82%3A%20%D9%83%D9%84%20%D8%AE%D8%B7%D9%88%D8%A9%20%D9%84%D9%87%D8%A7%20%D8%B4%D8%B1%D8%B7%20%D8%AE%D8%B1%D9%88%D8%AC%20%D9%88%D9%85%D8%A4%D9%82%D8%AA%20%D8%AD%D9%85%D8%A7%D9%8A%D8%A9%D8%8C%20%D9%88%20STOP%20%D9%8A%D8%B9%D9%8A%D8%AF%D9%87%D8%A7%20%D9%84%D9%84%D8%A8%D8%AF%D8%A7%D9%8A%D8%A9%20%D9%85%D9%86%20%D8%A3%D9%8A%20%D9%85%D9%83%D8%A7%D9%86%0A%20%20%20%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%20%2A%29%0APROGRAM%20BatchSeq%0AVAR_INPUT%0A%20%20Start%20%3A%20BOOL%3B%0A%20%20Stop%20%20%3A%20BOOL%3B%0A%20%20Level%20%3A%20REAL%3B%0AEND_VAR%0AVAR_OUTPUT%0A%20%20Pump%2C%20Valve%2C%20Lamp%2C%20HiAlm%20%3A%20BOOL%3B%0AEND_VAR%0AVAR%0A%20%20Step%20%20%20%20%3A%20INT%20%3A%3D%200%3B%20%20%20%20%28%2A%200%20%D8%AC%D8%A7%D9%87%D8%B2%D8%8C%201%20%D8%AA%D8%B9%D8%A8%D8%A6%D8%A9%D8%8C%202%20%D8%AE%D9%84%D8%B7%D8%8C%203%20%D8%AA%D9%81%D8%B1%D9%8A%D8%BA%D8%8C%204%20%D8%AA%D9%85%D9%91%20%2A%29%0A%20%20StepT%20%20%20%3A%20TON%3B%20%20%20%20%20%20%20%20%20%28%2A%20%D8%B2%D9%85%D9%86%20%D8%A7%D9%84%D8%AE%D8%B7%D9%88%D8%A9%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D9%8A%D8%A9%20%2A%29%0A%20%20Last%20%20%20%20%3A%20INT%3B%0A%20%20Batches%20%3A%20INT%3B%0A%20%20Stuck%20%20%20%3A%20BOOL%3B%0AEND_VAR%0A%0A%28%2A%201.%20%D8%A7%D9%84%D9%85%D8%A4%D9%82%D8%AA%20%D9%8A%D8%A8%D8%AF%D8%A3%20%D9%85%D9%86%20%D8%A7%D9%84%D8%B5%D9%81%D8%B1%20%D9%85%D8%B9%20%D9%83%D9%84%20%D8%AE%D8%B7%D9%88%D8%A9%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9%20%2A%29%0AStepT%28IN%20%3A%3D%20Step%20%3D%20Last%20AND%20Step%20%3C%3E%200%2C%20PT%20%3A%3D%20T%2320s%29%3B%0ALast%20%3A%3D%20Step%3B%0A%0A%28%2A%202.%20%D8%A7%D9%84%D8%A7%D9%86%D8%AA%D9%82%D8%A7%D9%84%D8%A7%D8%AA%3A%20%D8%B4%D8%B1%D8%B7%20%D8%AE%D8%B1%D9%88%D8%AC%20%D9%88%D8%A7%D8%AD%D8%AF%20%D9%84%D9%83%D9%84%20%D8%AE%D8%B7%D9%88%D8%A9%20%2A%29%0ACASE%20Step%20OF%0A%20%200%3A%20IF%20Start%20THEN%20Step%20%3A%3D%201%3B%20END_IF%3B%0A%20%201%3A%20IF%20Level%20%3E%3D%2080.0%20THEN%20Step%20%3A%3D%202%3B%20END_IF%3B%0A%20%202%3A%20IF%20StepT.ET%20%3E%3D%20T%233s%20THEN%20Step%20%3A%3D%203%3B%20END_IF%3B%0A%20%203%3A%20IF%20Level%20%3C%3D%2020.0%20THEN%20Step%20%3A%3D%204%3B%20END_IF%3B%0A%20%204%3A%20Batches%20%3A%3D%20Batches%20%2B%201%3B%20Step%20%3A%3D%200%3B%0AEND_CASE%3B%0A%0A%28%2A%203.%20%D8%A7%D9%84%D8%AD%D8%B1%D8%A7%D8%B3%D8%A9%3A%20%D8%AE%D8%B7%D9%88%D8%A9%20%D8%A3%D8%B7%D9%88%D9%84%20%D9%85%D9%86%2020%20%D8%AB%D8%A7%D9%86%D9%8A%D8%A9%20%D8%AA%D8%B9%D9%86%D9%8A%20%D8%B9%D8%B7%D9%84%D8%A7%D9%8B%20%2A%29%0AIF%20StepT.Q%20THEN%20Stuck%20%3A%3D%20TRUE%3B%20Step%20%3A%3D%200%3B%20END_IF%3B%0AIF%20Stop%20THEN%20Step%20%3A%3D%200%3B%20END_IF%3B%0AIF%20Start%20THEN%20Stuck%20%3A%3D%20FALSE%3B%20END_IF%3B%0A%0APump%20%3A%3D%20Step%20%3D%201%3B%0AValve%20%3A%3D%20Step%20%3D%203%3B%0ALamp%20%3A%3D%20Step%20%3C%3E%200%3B%0AHiAlm%20%3A%3D%20Stuck%3B%0A%0AEND_PROGRAM) · [Read the lesson](https://husseinfadhel.com/en/learn/structured-text/state-machine-pattern)
+
+Process: Tank
+
+## Try this
+
+1. Run the program, press START and follow Step: 1 fill, 2 mix for 3 s, 3 drain, then 0 with Batches up by one.
+2. Press STOP in the middle of any step: it returns to 0 and the pump and valve stop.
+3. Change 80.0 to 120.0 (a level that never comes) and download again: after 20 s in step 1, HiAlm lights instead of the batch hanging forever.
+
+## Code
+
+```iecst
+(* ==============================================================
+   Lesson 25 · The state machine pattern
+   Idea: a batch that cannot hang: each step has an exit and a watchdog, and STOP returns it to the start from anywhere
+   ============================================================== *)
+PROGRAM BatchSeq
+VAR_INPUT
+  Start : BOOL;
+  Stop  : BOOL;
+  Level : REAL;
+END_VAR
+VAR_OUTPUT
+  Pump, Valve, Lamp, HiAlm : BOOL;
+END_VAR
+VAR
+  Step    : INT := 0;    (* 0 ready, 1 fill, 2 mix, 3 drain, 4 done *)
+  StepT   : TON;         (* time in the current step *)
+  Last    : INT;
+  Batches : INT;
+  Stuck   : BOOL;
+END_VAR
+
+(* 1. The timer restarts with every new step *)
+StepT(IN := Step = Last AND Step <> 0, PT := T#20s);
+Last := Step;
+
+(* 2. Transitions: one exit condition per step *)
+CASE Step OF
+  0: IF Start THEN Step := 1; END_IF;
+  1: IF Level >= 80.0 THEN Step := 2; END_IF;
+  2: IF StepT.ET >= T#3s THEN Step := 3; END_IF;
+  3: IF Level <= 20.0 THEN Step := 4; END_IF;
+  4: Batches := Batches + 1; Step := 0;
+END_CASE;
+
+(* 3. The guard: a step longer than 20 s means a fault *)
+IF StepT.Q THEN Stuck := TRUE; Step := 0; END_IF;
+IF Stop THEN Step := 0; END_IF;
+IF Start THEN Stuck := FALSE; END_IF;
+
+Pump := Step = 1;
+Valve := Step = 3;
+Lamp := Step <> 0;
+HiAlm := Stuck;
+
+END_PROGRAM
+```
+
+The same program with Arabic comments: [program.ar.st](program.ar.st)

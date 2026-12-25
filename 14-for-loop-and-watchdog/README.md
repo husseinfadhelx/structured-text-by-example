@@ -1,0 +1,58 @@
+# 14. The FOR loop
+
+The whole loop runs inside one scan, so its size counts against scan time and the watchdog.
+
+**[Run it in the browser](https://husseinfadhel.com/en/workshop/st-lab#code=%28%2A%20%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%0A%20%20%20Lesson%2014%20%C2%B7%20The%20FOR%20loop%0A%20%20%20Idea%3A%20the%20whole%20loop%20runs%20inside%20one%20scan%2C%20so%20its%20size%20counts%20against%20scan%20time%20and%20the%20watchdog%0A%20%20%20%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%20%2A%29%0APROGRAM%20ForLoop%0AVAR_INPUT%0A%20%20S1%2C%20S2%20%3A%20BOOL%3B%20%20%20%28%2A%20make%20the%20loop%20longer%20%2A%29%0AEND_VAR%0AVAR_OUTPUT%0A%20%20L1%2C%20L2%2C%20L3%20%3A%20BOOL%3B%0AEND_VAR%0AVAR%0A%20%20Steps%20%3A%20INT%3B%0A%20%20i%20%20%20%20%20%3A%20INT%3B%0A%20%20Sum%20%20%20%3A%20DINT%3B%0A%20%20Evens%20%3A%20INT%3B%0AEND_VAR%0A%0A%28%2A%201.%20Loop%20length%20from%20the%20switches%3A%2010%2C%20100%20or%201000%20%2A%29%0ASteps%20%3A%3D%2010%3B%0AIF%20S1%20THEN%20Steps%20%3A%3D%20100%3B%20END_IF%3B%0AIF%20S2%20THEN%20Steps%20%3A%3D%201000%3B%20END_IF%3B%0A%0A%28%2A%202.%20The%20loop%20starts%20from%20zero%20every%20scan%20%2A%29%0ASum%20%3A%3D%200%3B%0AEvens%20%3A%3D%200%3B%0AFOR%20i%20%3A%3D%201%20TO%20Steps%20DO%0A%20%20Sum%20%3A%3D%20Sum%20%2B%20i%3B%0A%20%20IF%20i%20MOD%202%20%3D%200%20THEN%20Evens%20%3A%3D%20Evens%20%2B%201%3B%20END_IF%3B%0AEND_FOR%3B%0A%0A%28%2A%203.%20The%20result%20is%20ready%20in%20the%20same%20scan%20%2A%29%0AL1%20%3A%3D%20Sum%20%3D%2055%3B%0AL2%20%3A%3D%20Sum%20%3D%205050%3B%0AL3%20%3A%3D%20Sum%20%3D%20500500%3B%0A%0AEND_PROGRAM)** · [بالعربي](https://husseinfadhel.com/ar/workshop/st-lab#code=%28%2A%20%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%0A%20%20%20%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%2014%20%C2%B7%20%D8%AD%D9%84%D9%82%D8%A9%20FOR%0A%20%20%20%D8%A7%D9%84%D9%81%D9%83%D8%B1%D8%A9%3A%20%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9%20%D9%83%D9%84%D9%87%D8%A7%20%D8%AA%D9%8F%D9%86%D9%81%D9%8E%D9%91%D8%B0%20%D8%AF%D8%A7%D8%AE%D9%84%20%D9%85%D8%B3%D8%AD%20%D9%88%D8%A7%D8%AD%D8%AF%D8%8C%20%D9%81%D8%AD%D8%AC%D9%85%D9%87%D8%A7%20%D9%8A%D8%AF%D8%AE%D9%84%20%D9%81%D9%8A%20%D8%B2%D9%85%D9%86%20%D8%A7%D9%84%D9%85%D8%B3%D8%AD%20%D9%88%D8%A7%D9%84%D9%80%20Watchdog%0A%20%20%20%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%20%2A%29%0APROGRAM%20ForLoop%0AVAR_INPUT%0A%20%20S1%2C%20S2%20%3A%20BOOL%3B%20%20%20%28%2A%20%D8%AA%D9%83%D8%A8%D9%8A%D8%B1%20%D8%B9%D8%AF%D8%AF%20%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A7%D8%AA%20%2A%29%0AEND_VAR%0AVAR_OUTPUT%0A%20%20L1%2C%20L2%2C%20L3%20%3A%20BOOL%3B%0AEND_VAR%0AVAR%0A%20%20Steps%20%3A%20INT%3B%0A%20%20i%20%20%20%20%20%3A%20INT%3B%0A%20%20Sum%20%20%20%3A%20DINT%3B%0A%20%20Evens%20%3A%20INT%3B%0AEND_VAR%0A%0A%28%2A%201.%20%D8%B9%D8%AF%D8%AF%20%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A7%D8%AA%20%D9%85%D9%86%20%D8%A7%D9%84%D9%85%D9%81%D8%A7%D8%AA%D9%8A%D8%AD%3A%2010%20%D8%A3%D9%88%20100%20%D8%A3%D9%88%201000%20%2A%29%0ASteps%20%3A%3D%2010%3B%0AIF%20S1%20THEN%20Steps%20%3A%3D%20100%3B%20END_IF%3B%0AIF%20S2%20THEN%20Steps%20%3A%3D%201000%3B%20END_IF%3B%0A%0A%28%2A%202.%20%D8%A7%D9%84%D8%AD%D9%84%D9%82%D8%A9%20%D8%AA%D8%A8%D8%AF%D8%A3%20%D9%85%D9%86%20%D8%A7%D9%84%D8%B5%D9%81%D8%B1%20%D9%81%D9%8A%20%D9%83%D9%84%20%D9%85%D8%B3%D8%AD%20%2A%29%0ASum%20%3A%3D%200%3B%0AEvens%20%3A%3D%200%3B%0AFOR%20i%20%3A%3D%201%20TO%20Steps%20DO%0A%20%20Sum%20%3A%3D%20Sum%20%2B%20i%3B%0A%20%20IF%20i%20MOD%202%20%3D%200%20THEN%20Evens%20%3A%3D%20Evens%20%2B%201%3B%20END_IF%3B%0AEND_FOR%3B%0A%0A%28%2A%203.%20%D8%A7%D9%84%D9%86%D8%AA%D9%8A%D8%AC%D8%A9%20%D8%AC%D8%A7%D9%87%D8%B2%D8%A9%20%D9%81%D9%8A%20%D9%86%D9%81%D8%B3%20%D8%A7%D9%84%D9%85%D8%B3%D8%AD%20%2A%29%0AL1%20%3A%3D%20Sum%20%3D%2055%3B%0AL2%20%3A%3D%20Sum%20%3D%205050%3B%0AL3%20%3A%3D%20Sum%20%3D%20500500%3B%0A%0AEND_PROGRAM) · [Read the lesson](https://husseinfadhel.com/en/learn/structured-text/for-loop-and-watchdog)
+
+Process: Trainer (switches and lamps)
+
+## Try this
+
+1. Run the program and watch Sum: 1 to 10 adds up to 55, so L1 lights.
+2. Turn S1 on: Sum becomes 5050 and L2 lights. Turn S2 on: 500500 and L3 lights.
+3. Watch EXEC at the top: execution time grows with the loop length.
+4. Change 1000 to 20000 and download again: the program stops on a watchdog error because the loop ran too long.
+
+## Code
+
+```iecst
+(* ==============================================================
+   Lesson 14 · The FOR loop
+   Idea: the whole loop runs inside one scan, so its size counts against scan time and the watchdog
+   ============================================================== *)
+PROGRAM ForLoop
+VAR_INPUT
+  S1, S2 : BOOL;   (* make the loop longer *)
+END_VAR
+VAR_OUTPUT
+  L1, L2, L3 : BOOL;
+END_VAR
+VAR
+  Steps : INT;
+  i     : INT;
+  Sum   : DINT;
+  Evens : INT;
+END_VAR
+
+(* 1. Loop length from the switches: 10, 100 or 1000 *)
+Steps := 10;
+IF S1 THEN Steps := 100; END_IF;
+IF S2 THEN Steps := 1000; END_IF;
+
+(* 2. The loop starts from zero every scan *)
+Sum := 0;
+Evens := 0;
+FOR i := 1 TO Steps DO
+  Sum := Sum + i;
+  IF i MOD 2 = 0 THEN Evens := Evens + 1; END_IF;
+END_FOR;
+
+(* 3. The result is ready in the same scan *)
+L1 := Sum = 55;
+L2 := Sum = 5050;
+L3 := Sum = 500500;
+
+END_PROGRAM
+```
+
+The same program with Arabic comments: [program.ar.st](program.ar.st)

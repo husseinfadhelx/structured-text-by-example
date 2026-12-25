@@ -1,0 +1,47 @@
+# 10. Boolean logic
+
+A 2-out-of-3 vote as in safety systems, and a mismatch found with XOR.
+
+**[Run it in the browser](https://husseinfadhel.com/en/workshop/st-lab#code=%28%2A%20%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%0A%20%20%20Lesson%2010%20%C2%B7%20Boolean%20logic%0A%20%20%20Idea%3A%20a%202-out-of-3%20vote%20as%20in%20safety%20systems%2C%20and%20a%20mismatch%20found%20with%20XOR%0A%20%20%20%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%20%2A%29%0APROGRAM%20BoolLogic%0AVAR_INPUT%0A%20%20S1%2C%20S2%2C%20S3%20%3A%20BOOL%3B%20%20%20%28%2A%20three%20sensors%20measuring%20the%20same%20thing%20%2A%29%0A%20%20S4%20%3A%20BOOL%3B%20%20%20%20%20%20%20%20%20%20%20%28%2A%20maintenance%20bypass%20%2A%29%0AEND_VAR%0AVAR_OUTPUT%0A%20%20L1%2C%20L2%2C%20L3%2C%20L4%20%3A%20BOOL%3B%0AEND_VAR%0A%0A%28%2A%201.%202-out-of-3%20vote%3A%20any%20two%20sensors%20agree%20%2A%29%0AL1%20%3A%3D%20%28S1%20AND%20S2%29%20OR%20%28S1%20AND%20S3%29%20OR%20%28S2%20AND%20S3%29%3B%0A%0A%28%2A%202.%20Two%20sensors%20disagree%3A%20XOR%20is%20TRUE%20when%20they%20differ%20%2A%29%0AL2%20%3A%3D%20S1%20XOR%20S2%3B%0A%0A%28%2A%203.%20All%20of%20them%20on%20%2A%29%0AL3%20%3A%3D%20S1%20AND%20S2%20AND%20S3%3B%0A%0A%28%2A%204.%20Safety%20trip%3A%20all%20agree%20and%20no%20bypass%20%2A%29%0AL4%20%3A%3D%20L1%20AND%20NOT%20S4%3B%0A%0AEND_PROGRAM)** · [بالعربي](https://husseinfadhel.com/ar/workshop/st-lab#code=%28%2A%20%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%0A%20%20%20%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%2010%20%C2%B7%20%D8%A7%D9%84%D9%85%D9%86%D8%B7%D9%82%20%D9%88%D8%A7%D9%84%D9%85%D9%82%D8%A7%D8%B1%D9%86%D8%A7%D8%AA%0A%20%20%20%D8%A7%D9%84%D9%81%D9%83%D8%B1%D8%A9%3A%20%D8%AA%D8%B5%D9%88%D9%8A%D8%AA%202%20%D9%85%D9%86%203%20%D9%83%D9%85%D8%A7%20%D9%81%D9%8A%20%D8%A3%D9%86%D8%B8%D9%85%D8%A9%20%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%D8%A9%D8%8C%20%D9%88%D9%83%D8%B4%D9%81%20%D8%A7%D9%84%D8%A7%D8%AE%D8%AA%D9%84%D8%A7%D9%81%20%D8%A8%D9%80%20XOR%0A%20%20%20%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%20%2A%29%0APROGRAM%20BoolLogic%0AVAR_INPUT%0A%20%20S1%2C%20S2%2C%20S3%20%3A%20BOOL%3B%20%20%20%28%2A%20%D8%AB%D9%84%D8%A7%D8%AB%D8%A9%20%D8%AD%D8%B3%D8%A7%D8%B3%D8%A7%D8%AA%20%D8%AA%D9%82%D9%8A%D8%B3%20%D9%86%D9%81%D8%B3%20%D8%A7%D9%84%D8%B4%D9%8A%D8%A1%20%2A%29%0A%20%20S4%20%3A%20BOOL%3B%20%20%20%20%20%20%20%20%20%20%20%28%2A%20%D8%AA%D8%AC%D8%A7%D9%88%D8%B2%20%D9%84%D9%84%D8%B5%D9%8A%D8%A7%D9%86%D8%A9%20%2A%29%0AEND_VAR%0AVAR_OUTPUT%0A%20%20L1%2C%20L2%2C%20L3%2C%20L4%20%3A%20BOOL%3B%0AEND_VAR%0A%0A%28%2A%201.%20%D8%AA%D8%B5%D9%88%D9%8A%D8%AA%202%20%D9%85%D9%86%203%3A%20%D9%8A%D9%83%D9%81%D9%8A%20%D8%A7%D8%AA%D9%81%D8%A7%D9%82%20%D8%AD%D8%B3%D8%A7%D8%B3%D9%8A%D9%86%20%2A%29%0AL1%20%3A%3D%20%28S1%20AND%20S2%29%20OR%20%28S1%20AND%20S3%29%20OR%20%28S2%20AND%20S3%29%3B%0A%0A%28%2A%202.%20%D8%A7%D8%AE%D8%AA%D9%84%D8%A7%D9%81%20%D8%A8%D9%8A%D9%86%20%D8%AD%D8%B3%D8%A7%D8%B3%D9%8A%D9%86%3A%20XOR%20%D9%8A%D9%83%D9%88%D9%86%20TRUE%20%D8%B9%D9%86%D8%AF%D9%85%D8%A7%20%D9%8A%D8%AE%D8%AA%D9%84%D9%81%D8%A7%D9%86%20%2A%29%0AL2%20%3A%3D%20S1%20XOR%20S2%3B%0A%0A%28%2A%203.%20%D8%A7%D9%84%D9%83%D9%84%20%D9%8A%D8%B9%D9%85%D9%84%20%2A%29%0AL3%20%3A%3D%20S1%20AND%20S2%20AND%20S3%3B%0A%0A%28%2A%204.%20%D8%B1%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%D8%A9%3A%20%D8%A7%D9%84%D9%83%D9%84%20%D9%8A%D8%AA%D9%81%D9%82%20%D9%88%D9%84%D8%A7%20%D9%8A%D9%88%D8%AC%D8%AF%20%D8%AA%D8%AC%D8%A7%D9%88%D8%B2%20%2A%29%0AL4%20%3A%3D%20L1%20AND%20NOT%20S4%3B%0A%0AEND_PROGRAM) · [Read the lesson](https://husseinfadhel.com/en/learn/structured-text/boolean-and-bit-operations)
+
+Process: Trainer (switches and lamps)
+
+## Try this
+
+1. Run the program and turn on S1 only: L1 stays dark because one vote is not enough, but L2 lights because S1 and S2 disagree.
+2. Turn S2 on too: L1 and L4 light.
+3. Turn S4 on (the bypass): L4 goes dark while L1 stays lit.
+4. In the ladder notice how each OR became a parallel branch.
+
+## Code
+
+```iecst
+(* ==============================================================
+   Lesson 10 · Boolean logic
+   Idea: a 2-out-of-3 vote as in safety systems, and a mismatch found with XOR
+   ============================================================== *)
+PROGRAM BoolLogic
+VAR_INPUT
+  S1, S2, S3 : BOOL;   (* three sensors measuring the same thing *)
+  S4 : BOOL;           (* maintenance bypass *)
+END_VAR
+VAR_OUTPUT
+  L1, L2, L3, L4 : BOOL;
+END_VAR
+
+(* 1. 2-out-of-3 vote: any two sensors agree *)
+L1 := (S1 AND S2) OR (S1 AND S3) OR (S2 AND S3);
+
+(* 2. Two sensors disagree: XOR is TRUE when they differ *)
+L2 := S1 XOR S2;
+
+(* 3. All of them on *)
+L3 := S1 AND S2 AND S3;
+
+(* 4. Safety trip: all agree and no bypass *)
+L4 := L1 AND NOT S4;
+
+END_PROGRAM
+```
+
+The same program with Arabic comments: [program.ar.st](program.ar.st)

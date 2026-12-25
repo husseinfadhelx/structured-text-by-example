@@ -1,0 +1,62 @@
+# 18. Counters
+
+CTU counts the boxes going past; CTD counts down what is left of the order, then stops the belt.
+
+**[Run it in the browser](https://husseinfadhel.com/en/workshop/st-lab#code=%28%2A%20%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%0A%20%20%20Lesson%2018%20%C2%B7%20Counters%0A%20%20%20Idea%3A%20CTU%20counts%20the%20boxes%20going%20past%3B%20CTD%20counts%20down%20what%20is%20left%20of%20the%20order%2C%20then%20stops%20the%20belt%0A%20%20%20%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%20%2A%29%0APROGRAM%20BoxCount%0AVAR_INPUT%0A%20%20Start%20%3A%20BOOL%3B%0A%20%20Stop%20%20%3A%20BOOL%3B%0A%20%20PE%20%20%20%20%3A%20BOOL%3B%0A%20%20Tall%20%20%3A%20BOOL%3B%0AEND_VAR%0AVAR_OUTPUT%0A%20%20Belt%20%20%20%3A%20BOOL%3B%0A%20%20Pusher%20%3A%20BOOL%3B%0A%20%20Lamp%20%20%20%3A%20BOOL%3B%0AEND_VAR%0AVAR%0A%20%20Arrive%20%3A%20R_TRIG%3B%20%20%20%28%2A%20a%20new%20box%20reached%20the%20sensor%20%2A%29%0A%20%20Total%20%20%3A%20CTU%3B%20%20%20%20%20%20%28%2A%20every%20box%20%2A%29%0A%20%20Left%20%20%20%3A%20CTD%3B%20%20%20%20%20%20%28%2A%20what%20is%20left%20of%20an%20order%20of%208%20short%20boxes%20%2A%29%0A%20%20Push%20%20%20%3A%20TP%3B%0AEND_VAR%0A%0A%28%2A%201.%20START%20loads%20the%20order%20into%20CTD%20and%20runs%20the%20belt%20%2A%29%0ABelt%20%3A%3D%20%28Start%20OR%20Belt%29%20AND%20NOT%20Stop%20AND%20NOT%20Left.Q%3B%0A%0A%28%2A%202.%20One%20pulse%20per%20box%20%2A%29%0AArrive%28CLK%20%3A%3D%20PE%29%3B%0A%0A%28%2A%203.%20CTU%20counts%20up%20with%20no%20limit%20%2A%29%0ATotal%28CU%20%3A%3D%20Arrive.Q%2C%20R%20%3A%3D%20FALSE%2C%20PV%20%3A%3D%201000%29%3B%0A%0A%28%2A%204.%20A%20tall%20box%20is%20rejected%3B%20a%20short%20one%20counts%20down%20the%20order%20%2A%29%0APush%28IN%20%3A%3D%20Arrive.Q%20AND%20Tall%2C%20PT%20%3A%3D%20T%23600ms%29%3B%0APusher%20%3A%3D%20Push.Q%3B%0ALeft%28CD%20%3A%3D%20Arrive.Q%20AND%20NOT%20Tall%2C%20LD%20%3A%3D%20Start%2C%20PV%20%3A%3D%208%29%3B%0A%0A%28%2A%205.%20The%20order%20is%20complete%20%2A%29%0ALamp%20%3A%3D%20Left.Q%3B%0A%0AEND_PROGRAM)** · [بالعربي](https://husseinfadhel.com/ar/workshop/st-lab#code=%28%2A%20%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%0A%20%20%20%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%2018%20%C2%B7%20%D8%A7%D9%84%D8%B9%D8%AF%D9%91%D8%A7%D8%AF%D8%A7%D8%AA%0A%20%20%20%D8%A7%D9%84%D9%81%D9%83%D8%B1%D8%A9%3A%20CTU%20%D9%8A%D8%B9%D8%AF%D9%91%20%D8%A7%D9%84%D8%B5%D9%86%D8%A7%D8%AF%D9%8A%D9%82%20%D8%A7%D9%84%D9%85%D8%A7%D8%B1%D9%91%D8%A9%D8%8C%20%D9%88%20CTD%20%D9%8A%D8%B9%D8%AF%D9%91%20%D8%AA%D9%86%D8%A7%D8%B2%D9%84%D9%8A%D8%A7%D9%8B%20%D9%85%D8%A7%20%D8%AA%D8%A8%D9%82%D9%89%20%D9%85%D9%86%20%D8%A7%D9%84%D8%B7%D9%84%D8%A8%D9%8A%D8%A9%20%D8%AB%D9%85%20%D9%8A%D9%88%D9%82%D9%81%20%D8%A7%D9%84%D8%B3%D9%8A%D8%B1%0A%20%20%20%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%20%2A%29%0APROGRAM%20BoxCount%0AVAR_INPUT%0A%20%20Start%20%3A%20BOOL%3B%0A%20%20Stop%20%20%3A%20BOOL%3B%0A%20%20PE%20%20%20%20%3A%20BOOL%3B%0A%20%20Tall%20%20%3A%20BOOL%3B%0AEND_VAR%0AVAR_OUTPUT%0A%20%20Belt%20%20%20%3A%20BOOL%3B%0A%20%20Pusher%20%3A%20BOOL%3B%0A%20%20Lamp%20%20%20%3A%20BOOL%3B%0AEND_VAR%0AVAR%0A%20%20Arrive%20%3A%20R_TRIG%3B%20%20%20%28%2A%20%D8%B5%D9%86%D8%AF%D9%88%D9%82%20%D8%AC%D8%AF%D9%8A%D8%AF%20%D9%88%D8%B5%D9%84%20%D8%A5%D9%84%D9%89%20%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%B3%20%2A%29%0A%20%20Total%20%20%3A%20CTU%3B%20%20%20%20%20%20%28%2A%20%D9%83%D9%84%20%D8%A7%D9%84%D8%B5%D9%86%D8%A7%D8%AF%D9%8A%D9%82%20%2A%29%0A%20%20Left%20%20%20%3A%20CTD%3B%20%20%20%20%20%20%28%2A%20%D9%85%D8%A7%20%D8%AA%D8%A8%D9%82%D9%89%20%D9%85%D9%86%20%D8%B7%D9%84%D8%A8%D9%8A%D8%A9%208%20%D8%B5%D9%86%D8%A7%D8%AF%D9%8A%D9%82%20%D9%82%D8%B5%D9%8A%D8%B1%D8%A9%20%2A%29%0A%20%20Push%20%20%20%3A%20TP%3B%0AEND_VAR%0A%0A%28%2A%201.%20START%20%D9%8A%D8%AD%D9%85%D9%91%D9%84%20%D8%A7%D9%84%D8%B7%D9%84%D8%A8%D9%8A%D8%A9%20%D9%81%D9%8A%20CTD%20%D9%88%D9%8A%D8%B4%D8%BA%D9%91%D9%84%20%D8%A7%D9%84%D8%B3%D9%8A%D8%B1%20%2A%29%0ABelt%20%3A%3D%20%28Start%20OR%20Belt%29%20AND%20NOT%20Stop%20AND%20NOT%20Left.Q%3B%0A%0A%28%2A%202.%20%D9%86%D8%A8%D8%B6%D8%A9%20%D9%88%D8%A7%D8%AD%D8%AF%D8%A9%20%D9%84%D9%83%D9%84%20%D8%B5%D9%86%D8%AF%D9%88%D9%82%20%2A%29%0AArrive%28CLK%20%3A%3D%20PE%29%3B%0A%0A%28%2A%203.%20CTU%20%D9%8A%D8%B9%D8%AF%D9%91%20%D9%84%D9%84%D8%A3%D8%B9%D9%84%D9%89%20%D8%A8%D9%84%D8%A7%20%D8%AD%D8%AF%20%2A%29%0ATotal%28CU%20%3A%3D%20Arrive.Q%2C%20R%20%3A%3D%20FALSE%2C%20PV%20%3A%3D%201000%29%3B%0A%0A%28%2A%204.%20%D8%A7%D9%84%D8%B7%D9%88%D9%8A%D9%84%20%D9%8A%D9%8F%D8%B1%D9%81%D8%B6%D8%8C%20%D9%88%D8%A7%D9%84%D9%82%D8%B5%D9%8A%D8%B1%20%D9%8A%D9%86%D9%82%D8%B5%20%D9%85%D9%86%20%D8%A7%D9%84%D8%B7%D9%84%D8%A8%D9%8A%D8%A9%20%2A%29%0APush%28IN%20%3A%3D%20Arrive.Q%20AND%20Tall%2C%20PT%20%3A%3D%20T%23600ms%29%3B%0APusher%20%3A%3D%20Push.Q%3B%0ALeft%28CD%20%3A%3D%20Arrive.Q%20AND%20NOT%20Tall%2C%20LD%20%3A%3D%20Start%2C%20PV%20%3A%3D%208%29%3B%0A%0A%28%2A%205.%20%D8%A7%D9%84%D8%B7%D9%84%D8%A8%D9%8A%D8%A9%20%D8%A7%D9%83%D8%AA%D9%85%D9%84%D8%AA%20%2A%29%0ALamp%20%3A%3D%20Left.Q%3B%0A%0AEND_PROGRAM) · [Read the lesson](https://husseinfadhel.com/en/learn/structured-text/counters-ctu-ctd-ctud)
+
+Process: Conveyor
+
+## Try this
+
+1. Run the program and press START: Left.CV starts at 8.
+2. Watch Total.CV rise with every box and Left.CV fall with the short boxes only.
+3. When Left.CV reaches 0 the belt stops and the lamp lights. Press START for a new order.
+4. Change PV := 8 to 3 and download again.
+
+## Code
+
+```iecst
+(* ==============================================================
+   Lesson 18 · Counters
+   Idea: CTU counts the boxes going past; CTD counts down what is left of the order, then stops the belt
+   ============================================================== *)
+PROGRAM BoxCount
+VAR_INPUT
+  Start : BOOL;
+  Stop  : BOOL;
+  PE    : BOOL;
+  Tall  : BOOL;
+END_VAR
+VAR_OUTPUT
+  Belt   : BOOL;
+  Pusher : BOOL;
+  Lamp   : BOOL;
+END_VAR
+VAR
+  Arrive : R_TRIG;   (* a new box reached the sensor *)
+  Total  : CTU;      (* every box *)
+  Left   : CTD;      (* what is left of an order of 8 short boxes *)
+  Push   : TP;
+END_VAR
+
+(* 1. START loads the order into CTD and runs the belt *)
+Belt := (Start OR Belt) AND NOT Stop AND NOT Left.Q;
+
+(* 2. One pulse per box *)
+Arrive(CLK := PE);
+
+(* 3. CTU counts up with no limit *)
+Total(CU := Arrive.Q, R := FALSE, PV := 1000);
+
+(* 4. A tall box is rejected; a short one counts down the order *)
+Push(IN := Arrive.Q AND Tall, PT := T#600ms);
+Pusher := Push.Q;
+Left(CD := Arrive.Q AND NOT Tall, LD := Start, PV := 8);
+
+(* 5. The order is complete *)
+Lamp := Left.Q;
+
+END_PROGRAM
+```
+
+The same program with Arabic comments: [program.ar.st](program.ar.st)

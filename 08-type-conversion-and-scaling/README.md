@@ -1,0 +1,56 @@
+# 08. Type conversion and scaling
+
+From level % to a 4-20 mA signal and on to metres, with LIMIT guarding the range.
+
+**[Run it in the browser](https://husseinfadhel.com/en/workshop/st-lab#code=%28%2A%20%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%0A%20%20%20Lesson%208%20%C2%B7%20Type%20conversion%20and%20scaling%0A%20%20%20Idea%3A%20from%20level%20%25%20to%20a%204-20%20mA%20signal%20and%20on%20to%20metres%2C%20with%20LIMIT%20guarding%20the%20range%0A%20%20%20%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%20%2A%29%0APROGRAM%20Scaling%0AVAR_INPUT%0A%20%20Start%20%3A%20BOOL%3B%0A%20%20Stop%20%20%3A%20BOOL%3B%0A%20%20Level%20%3A%20REAL%3B%0AEND_VAR%0AVAR_OUTPUT%0A%20%20Pump%20%20%3A%20BOOL%3B%0A%20%20HiAlm%20%3A%20BOOL%3B%0AEND_VAR%0AVAR%0A%20%20mA%20%20%20%20%20%20%3A%20REAL%3B%20%20%20%20%20%20%20%20%20%20%28%2A%20the%20signal%20as%20the%20transmitter%20sends%20it%20%2A%29%0A%20%20Meters%20%20%3A%20REAL%3B%20%20%20%20%20%20%20%20%20%20%28%2A%20in%20engineering%20units%20%2A%29%0A%20%20Raw%20%20%20%20%20%3A%20INT%3B%20%20%20%20%20%20%20%20%20%20%20%28%2A%20digital%20counts%2C%20like%20an%20input%20card%20%2A%29%0A%20%20EngLo%20%20%20%3A%20REAL%20%3A%3D%200.0%3B%0A%20%20EngHi%20%20%20%3A%20REAL%20%3A%3D%205.0%3B%20%20%20%28%2A%20tank%20height%20in%20metres%20%2A%29%0AEND_VAR%0A%0A%28%2A%201.%20Level%20%25%20to%20a%204-20%20mA%20current%20%2A%29%0AmA%20%3A%3D%204.0%20%2B%20Level%20%2A%200.16%3B%0A%0A%28%2A%202.%20The%20current%20to%200-27648%20counts%20%28Siemens%29%20%2A%29%0ARaw%20%3A%3D%20%28mA%20-%204.0%29%20%2F%2016.0%20%2A%2027648.0%3B%0A%0A%28%2A%203.%20Counts%20to%20metres%2C%20then%20LIMIT%20keeps%20it%20in%20range%20%2A%29%0AMeters%20%3A%3D%20EngLo%20%2B%20Raw%20%2F%2027648.0%20%2A%20%28EngHi%20-%20EngLo%29%3B%0AMeters%20%3A%3D%20LIMIT%28EngLo%2C%20Meters%2C%20EngHi%29%3B%0A%0APump%20%3A%3D%20%28Start%20OR%20Pump%29%20AND%20NOT%20Stop%20AND%20Meters%20%3C%204.5%3B%0AHiAlm%20%3A%3D%20Meters%20%3E%204.2%3B%0A%0AEND_PROGRAM)** · [بالعربي](https://husseinfadhel.com/ar/workshop/st-lab#code=%28%2A%20%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%0A%20%20%20%D8%A7%D9%84%D8%AF%D8%B1%D8%B3%208%20%C2%B7%20%D8%AA%D8%AD%D9%88%D9%8A%D9%84%20%D8%A7%D9%84%D8%A3%D9%86%D9%88%D8%A7%D8%B9%20%D9%88%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%AC%0A%20%20%20%D8%A7%D9%84%D9%81%D9%83%D8%B1%D8%A9%3A%20%D9%85%D9%86%20%D9%85%D8%B3%D8%AA%D9%88%D9%89%20%25%20%D8%A5%D9%84%D9%89%20%D8%A5%D8%B4%D8%A7%D8%B1%D8%A9%204-20%20mA%20%D8%AB%D9%85%20%D8%A5%D9%84%D9%89%20%D8%A3%D9%85%D8%AA%D8%A7%D8%B1%D8%8C%20%D9%85%D8%B9%20LIMIT%20%D9%84%D8%AD%D9%85%D8%A7%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AD%D8%AF%D9%88%D8%AF%0A%20%20%20%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%3D%20%2A%29%0APROGRAM%20Scaling%0AVAR_INPUT%0A%20%20Start%20%3A%20BOOL%3B%0A%20%20Stop%20%20%3A%20BOOL%3B%0A%20%20Level%20%3A%20REAL%3B%0AEND_VAR%0AVAR_OUTPUT%0A%20%20Pump%20%20%3A%20BOOL%3B%0A%20%20HiAlm%20%3A%20BOOL%3B%0AEND_VAR%0AVAR%0A%20%20mA%20%20%20%20%20%20%3A%20REAL%3B%20%20%20%20%20%20%20%20%20%20%28%2A%20%D8%A7%D9%84%D8%A5%D8%B4%D8%A7%D8%B1%D8%A9%20%D9%83%D9%85%D8%A7%20%D9%8A%D8%B1%D8%B3%D9%84%D9%87%D8%A7%20%D8%A7%D9%84%D9%85%D8%B1%D8%B3%D9%84%20%2A%29%0A%20%20Meters%20%20%3A%20REAL%3B%20%20%20%20%20%20%20%20%20%20%28%2A%20%D8%A8%D8%A7%D9%84%D9%88%D8%AD%D8%AF%D8%A7%D8%AA%20%D8%A7%D9%84%D9%87%D9%86%D8%AF%D8%B3%D9%8A%D8%A9%20%2A%29%0A%20%20Raw%20%20%20%20%20%3A%20INT%3B%20%20%20%20%20%20%20%20%20%20%20%28%2A%20%D8%B9%D8%AF%D9%91%20%D8%B1%D9%82%D9%85%D9%8A%20%D9%83%D9%85%D8%A7%20%D9%81%D9%8A%20%D8%A8%D8%B7%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%A5%D8%AF%D8%AE%D8%A7%D9%84%20%2A%29%0A%20%20EngLo%20%20%20%3A%20REAL%20%3A%3D%200.0%3B%0A%20%20EngHi%20%20%20%3A%20REAL%20%3A%3D%205.0%3B%20%20%20%28%2A%20%D8%A7%D8%B1%D8%AA%D9%81%D8%A7%D8%B9%20%D8%A7%D9%84%D8%AE%D8%B2%D8%A7%D9%86%20%D8%A8%D8%A7%D9%84%D9%85%D8%AA%D8%B1%20%2A%29%0AEND_VAR%0A%0A%28%2A%201.%20%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%88%D9%89%20%25%20%D8%A5%D9%84%D9%89%20%D8%AA%D9%8A%D8%A7%D8%B1%204-20%20mA%20%2A%29%0AmA%20%3A%3D%204.0%20%2B%20Level%20%2A%200.16%3B%0A%0A%28%2A%202.%20%D8%A7%D9%84%D8%AA%D9%8A%D8%A7%D8%B1%20%D8%A5%D9%84%D9%89%20%D8%B9%D8%AF%D9%91%20%D8%B1%D9%82%D9%85%D9%8A%200-27648%20%28Siemens%29%20%2A%29%0ARaw%20%3A%3D%20%28mA%20-%204.0%29%20%2F%2016.0%20%2A%2027648.0%3B%0A%0A%28%2A%203.%20%D8%A7%D9%84%D8%B9%D8%AF%D9%91%20%D8%A5%D9%84%D9%89%20%D8%A3%D9%85%D8%AA%D8%A7%D8%B1%D8%8C%20%D8%AB%D9%85%20LIMIT%20%D9%8A%D9%85%D9%86%D8%B9%20%D9%85%D8%A7%20%D8%AE%D8%A7%D8%B1%D8%AC%20%D8%A7%D9%84%D9%85%D8%AF%D9%89%20%2A%29%0AMeters%20%3A%3D%20EngLo%20%2B%20Raw%20%2F%2027648.0%20%2A%20%28EngHi%20-%20EngLo%29%3B%0AMeters%20%3A%3D%20LIMIT%28EngLo%2C%20Meters%2C%20EngHi%29%3B%0A%0APump%20%3A%3D%20%28Start%20OR%20Pump%29%20AND%20NOT%20Stop%20AND%20Meters%20%3C%204.5%3B%0AHiAlm%20%3A%3D%20Meters%20%3E%204.2%3B%0A%0AEND_PROGRAM) · [Read the lesson](https://husseinfadhel.com/en/learn/structured-text/type-conversion-and-scaling)
+
+Process: Tank
+
+## Try this
+
+1. Run the program, press START and watch mA, Raw and Meters follow the level.
+2. At 50% you should see 12 mA, 13824 counts and 2.5 m.
+3. Change EngHi to 10.0 and download again: the metre reading doubles, so the pump stops earlier at the same 4.5 limit.
+
+## Code
+
+```iecst
+(* ==============================================================
+   Lesson 8 · Type conversion and scaling
+   Idea: from level % to a 4-20 mA signal and on to metres, with LIMIT guarding the range
+   ============================================================== *)
+PROGRAM Scaling
+VAR_INPUT
+  Start : BOOL;
+  Stop  : BOOL;
+  Level : REAL;
+END_VAR
+VAR_OUTPUT
+  Pump  : BOOL;
+  HiAlm : BOOL;
+END_VAR
+VAR
+  mA      : REAL;          (* the signal as the transmitter sends it *)
+  Meters  : REAL;          (* in engineering units *)
+  Raw     : INT;           (* digital counts, like an input card *)
+  EngLo   : REAL := 0.0;
+  EngHi   : REAL := 5.0;   (* tank height in metres *)
+END_VAR
+
+(* 1. Level % to a 4-20 mA current *)
+mA := 4.0 + Level * 0.16;
+
+(* 2. The current to 0-27648 counts (Siemens) *)
+Raw := (mA - 4.0) / 16.0 * 27648.0;
+
+(* 3. Counts to metres, then LIMIT keeps it in range *)
+Meters := EngLo + Raw / 27648.0 * (EngHi - EngLo);
+Meters := LIMIT(EngLo, Meters, EngHi);
+
+Pump := (Start OR Pump) AND NOT Stop AND Meters < 4.5;
+HiAlm := Meters > 4.2;
+
+END_PROGRAM
+```
+
+The same program with Arabic comments: [program.ar.st](program.ar.st)
