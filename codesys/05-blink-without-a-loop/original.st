@@ -1,0 +1,12 @@
+PROGRAM PLC_PRG
+VAR
+	LED: BOOL;
+	C: INT := 0;
+END_VAR
+
+WHILE TRUE DO
+    IF C MOD 2 = 0 THEN
+        LED := NOT LED; 
+    END_IF;
+    C := C + 1;
+END_WHILE;

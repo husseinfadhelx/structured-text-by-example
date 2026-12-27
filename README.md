@@ -43,6 +43,10 @@ Every example has the program, a one-line idea, steps to try and a link that ope
 | 33 | [Final project](33-final-project-tank-station/) | المشروع النهائي | Tank |
 | 34 | [Interview questions](34-structured-text-interview-questions/) | أسئلة المقابلات | Trainer (switches and lamps) |
 
+## CODESYS exercises
+
+[`codesys/`](codesys/) holds five programs written in CODESYS V3.5: a two-way traffic light, up and down with end limits, a sequential start, a stop-and-fill station and a blinker. Each one shows the first version, the mistake in it and the fixed version.
+
 ## How to use them
 
 1. Open an example and press **Run it in the browser**.
