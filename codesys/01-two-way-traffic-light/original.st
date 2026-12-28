@@ -1,0 +1,20 @@
+PROGRAM PLC_PRG
+VAR
+	T1: TON;
+	C1: INT := 31;
+	R1: BOOL;Y1: BOOL;G1: BOOL;
+	R2: BOOL;Y2: BOOL;G2: BOOL;
+END_VAR
+
+T1(IN := TRUE, PT := T#1S);
+IF T1.Q THEN
+	C1 := C1 - 1;
+	T1(IN := FALSE);
+	CASE C1 OF
+		30:R1:=1;Y1:=0;G1:=0;R2:=0;Y2:=0;G2:=1;
+		20:R1:=1;Y1:=1;G1:=0;R2:=0;Y2:=1;G2:=0;
+		15:R1:=0;Y1:=0;G1:=1;R2:=1;Y2:=0;G2:=0;
+		5:R1:=0;Y1:=1;G1:=0;R2:=1;Y2:=1;G2:=0;
+		0:C1 := 30;
+	END_CASE
+END_IF;
